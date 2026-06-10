@@ -1,0 +1,42 @@
+name: 05h-regional-inpaint
+description: Masked regional inpaint for Juno Astraea panel fixes. Low denoise; tight mask required.
+workflow_api: workflows/api/05h-regional-inpaint.json
+vram_gb: 10
+
+inputs:
+  input_panel:
+    type: image
+    node_id: "1"
+    field: image
+    required: true
+  inpaint_mask:
+    type: image
+    node_id: "2"
+    field: image
+    required: true
+  positive_prompt:
+    type: string
+    node_id: "4"
+    field: text
+    default_fragment: prompt-lock.yaml
+  denoise:
+    type: float
+    node_id: "7"
+    field: denoise
+    default: 0.45
+    max: 0.55
+
+outputs:
+  result_png:
+    node_id: "9"
+    type: image
+
+deps:
+  custom_nodes: []
+  models:
+    checkpoint: novaAnimeXL_v10.safetensors
+
+rules:
+  - never_inpaint_full_sheet
+  - mask_must_cover_single_defect_region
+  - run_symbol_overlay_after_inpaint_if_panel_requires_symbols

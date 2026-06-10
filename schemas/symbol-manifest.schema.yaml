@@ -1,0 +1,14 @@
+# Symbol overlay manifest schema
+required:
+  - panel_id
+  - input
+  - output
+  - symbols
+symbol_required:
+  - id
+  - variant
+  - svg
+  - x
+  - y
+  - width
+variant_enum: [enclosed, icon_only]

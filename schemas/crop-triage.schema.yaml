@@ -1,0 +1,9 @@
+# Crop triage sidecar schema
+required:
+  - crop_id
+  - source
+  - status
+  - defects
+  - allowed_use
+  - forbidden_use
+status_enum: [approved, usable-with-mask, reject]

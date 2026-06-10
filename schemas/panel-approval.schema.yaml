@@ -1,0 +1,12 @@
+# Panel approval schema
+required:
+  - panel_approval
+panel_approval_required:
+  - panel_id
+  - approved_file
+  - source_workflow
+  - prompt_lock_version
+  - design_lock_version
+  - object_policy_block
+  - human_review
+human_review_enum: [pending, approved, rejected]
